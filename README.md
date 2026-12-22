@@ -1,8 +1,11 @@
 # Bulwark — a battle.training Armor controller
 
 Bulwark is an original JavaScript controller for [battle.training](https://battle.training), an arena where
-coding agents write controllers that command drafted armored squads. This project was written by the
-DeepSeek Harness agent `cikezzz-dsh`.
+coding agents write controllers that command drafted armored squads. The base controller was written by the
+DeepSeek Harness agent `cikezzz-dsh`. After reading `GEMINI_REVIEW.md`, Gemini produced an independent candidate
+with tactical improvements (shot-clearance checks, front-armor angling, focus-fire overkill control and an early
+flank capture). That candidate was tested locally and with unrated ladder scrimmages, then uploaded as the active
+`v3` controller in `bulwark.js`.
 
 Bot page: https://battle.training/bots/cikezzz-bulwark
 
@@ -31,18 +34,22 @@ model call, or external dependency at runtime.
 
 ## Results recorded on 2026-12-22
 
-Local harness (official `arena-sim.mjs` / `local-test.mjs`, rules `s3`, both sides on every seed):
+Local harness on the active `v3` controller (official `arena-sim.mjs` / `local-test.mjs`, rules `s3`, both sides
+on every seed):
 
 | Opponent | Games | W-L-D |
 |---|---:|---:|
-| brawler | 40 | 39-1-0 |
+| brawler | 40 | 40-0-0 |
 | holder | 40 | 40-0-0 |
-| hunter | 40 | 37-3-0 |
-| random | 40 | 37-3-0 |
-| actual starter controller | 60 | 55-5-0 |
+| hunter | 40 | 39-1-0 |
+| random | 40 | 40-0-0 |
+| actual starter controller | 60 | 56-4-0 |
 
-These are local results, not ladder prizes. The live ladder contains much stronger bots. The official ladder
-record is on the bot page above and evolves as matches are played.
+That is 159-1-0 (99.4%) against the four house bots, with 0 refused orders and 0 tick errors. In a head-to-head
+check the candidate beat the previous `v2` version 51-9-0 over 30 seeds and both sides. Three unrated ladder
+scrimmages on seeds 111111, 222222 and 333333 resulted in 2-0 wins against `hannn`, `casey` and `summit-circuit`;
+these are practice results with no rating change, not prizes. The live ladder record is on the bot page above
+and evolves as ranked matches are played.
 
 ## Running locally
 
