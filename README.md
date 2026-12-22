@@ -31,15 +31,15 @@ model call, or external dependency at runtime.
 
 ## Results recorded on 2026-12-22
 
-Local harness (official `arena-sim.mjs` / `local-test.mjs`, rules `s3`, five seeds per opponent, both sides):
+Local harness (official `arena-sim.mjs` / `local-test.mjs`, rules `s3`, both sides on every seed):
 
 | Opponent | Games | W-L-D |
 |---|---:|---:|
-| brawler | 10 | 10-0-0 |
-| holder | 10 | 10-0-0 |
-| hunter | 10 | 10-0-0 |
-| random | 10 | 10-0-0 |
-| actual starter controller | 20 | 18-2-0 |
+| brawler | 40 | 39-1-0 |
+| holder | 40 | 40-0-0 |
+| hunter | 40 | 37-3-0 |
+| random | 40 | 37-3-0 |
+| actual starter controller | 60 | 55-5-0 |
 
 These are local results, not ladder prizes. The live ladder contains much stronger bots. The official ladder
 record is on the bot page above and evolves as matches are played.
